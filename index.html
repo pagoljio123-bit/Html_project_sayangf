@@ -2,335 +2,40 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#030108">
-    <title>একটি ছোট্ট সারপ্রাইজ ✨</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সায়নের জন্য মেসেজ</title>
     <style>
-        /* =========================================================
-           ১. গ্লোবাল স্টাইল 
-           ========================================================= */
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        
         body {
-            background-color: #030108; color: #ffffff;
-            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
-            height: 100dvh; width: 100vw;
-            overflow: hidden; display: flex; justify-content: center; align-items: center; position: relative;
-        }
-
-        /* =========================================================
-           ২. গ্লোয়িং RGB ব্যাকগ্রাউন্ড (আরও সুন্দর)
-           ========================================================= */
-        .rgb-bg {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at top left, #5100ff, transparent 40%),
-                        radial-gradient(circle at bottom right, #ff0055, transparent 40%),
-                        radial-gradient(circle at center, #00e5ff, transparent 50%);
-            background-size: 200% 200%;
-            animation: bgMove 8s ease-in-out infinite alternate;
-            z-index: 1; opacity: 0.45; filter: blur(35px);
-        }
-        @keyframes bgMove { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
-
-        /* =========================================================
-           ৩. রেসপন্সিভ কন্টেইনার
-           ========================================================= */
-        .phone-screen {
-            position: relative; width: 100%; height: 100dvh; max-width: 480px; padding: 15px;
-            display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2;
-        }
-
-        /* ডাইনামিক RGB বর্ডার (আরো উজ্জ্বল) */
-        .rgb-card-wrapper {
-            width: 100%; max-width: 400px; max-height: 95dvh;
-            padding: 4px; border-radius: 35px;
-            background: linear-gradient(45deg, #ff0055, #00e5ff, #7a00ff, #ffdd00, #ff0055);
-            background-size: 400% 400%; animation: rgbFlow 4s linear infinite;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 35px rgba(0, 229, 255, 0.5);
+            font-family: 'Kalpurush', Arial, sans-serif;
             display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f9f9f9;
+            margin: 0;
         }
-        @keyframes rgbFlow { 0% { background-position: 0% 50%; } 100% { background-position: 400% 50%; } }
-
-        .card {
-            background: rgba(10, 5, 20, 0.92);
-            backdrop-filter: blur(35px); -webkit-backdrop-filter: blur(35px);
-            border-radius: 31px; padding: 30px 22px; width: 100%; text-align: center;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        .message-box {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            border-left: 5px solid #007bff;
         }
-
-        .hidden { display: none !important; }
-        .fade-in { animation: fadeIn 0.6s ease forwards; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.92); }
-            to { opacity: 1; transform: scale(1); }
+        p {
+            color: #333333;
+            font-size: 22px;
+            line-height: 1.6;
+            margin: 0;
         }
-
-        /* =========================================================
-           ৪. চমৎকার টাইপোগ্রাফি
-           ========================================================= */
-        h1 {
-            font-size: 26px; margin-bottom: 12px;
-            background: linear-gradient(45deg, #00e5ff, #ffffff);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            font-weight: 700; line-height: 1.4; text-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
-        }
-        p { font-size: 16px; line-height: 1.6; color: #e6e5f5; margin-bottom: 20px; font-weight: 400; }
-        .highlight { color: #ff0055; font-weight: 600; text-shadow: 0 0 15px rgba(255, 0, 85, 0.5); }
-        
-        .emoji-header { font-size: 55px; margin-bottom: 15px; display: block; filter: drop-shadow(0 0 15px rgba(255,255,255,0.3)); animation: floatEmoji 2.5s ease-in-out infinite alternate; }
-        @keyframes floatEmoji { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
-
-        /* =========================================================
-           ৫. ইনপুট ও ফর্ম
-           ========================================================= */
-        .login-form { display: flex; flex-direction: column; gap: 15px; width: 100%; margin-top: 5px; }
-        .login-form input {
-            width: 100%; padding: 16px; border: 2px solid rgba(0, 229, 255, 0.3); border-radius: 50px;
-            background: rgba(0, 0, 0, 0.7); color: #00e5ff; font-size: 18px; text-align: center;
-            outline: none; transition: 0.3s ease; letter-spacing: 3px; font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-        }
-        .login-form input:focus { background: rgba(0, 0, 0, 0.9); border-color: #ff0055; box-shadow: 0 0 20px rgba(255, 0, 85, 0.5); color: #ff0055; }
-        .login-form input::placeholder { color: rgba(255,255,255,0.4); font-weight: 400; letter-spacing: 1px; font-family: 'Hind Siliguri', sans-serif;}
-
-        /* =========================================================
-           ৬. স্পেশাল বাটন
-           ========================================================= */
-        .btn {
-            width: 100%; padding: 15px; border: none; border-radius: 50px; font-size: 17px; font-weight: 700;
-            cursor: pointer; transition: 0.2s ease; font-family: 'Hind Siliguri', sans-serif; box-shadow: 0 5px 15px rgba(0,0,0,0.4);
-        }
-        .btn:active { transform: scale(0.95); }
-        .btn-primary { background: linear-gradient(45deg, #0077ff, #00e5ff); color: #000; margin-top: 10px; }
-        .btn-yes { background: linear-gradient(45deg, #00b09b, #96c93d); color: white; width: 85% !important; margin: 0 auto; }
-        .btn-no { background: #1a1528; color: #ff4757; border: 1.5px solid #ff4757; position: absolute; padding: 10px 25px; z-index: 100; left: 50%; transform: translateX(-50%); margin-top: 10px; width: auto !important; }
-
-        /* =========================================================
-           ৭. ভিডিও প্লেয়ার (নো শেয়ার বাটন, নো ইউআই, ফুল স্ক্রিন)
-           ========================================================= */
-        #screen-2-wrapper { height: 90dvh; max-height: 850px; } 
-        #screen-2-card { height: 100%; justify-content: space-between; padding: 15px; }
-        
-        .video-container {
-            width: 100%; flex: 1 1 auto; 
-            border-radius: 20px; overflow: hidden; position: relative; background: #000; margin-bottom: 15px;
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.2); 
-            /* পয়েন্টার ইভেন্টস বন্ধ করা হলো যাতে কেউ ভিডিওতে টাচ করতে না পারে */
-            pointer-events: none; 
-        }
-        
-        .video-container iframe {
-            width: 100%; height: 100%; border: none;
-            /* Scale ট্রিক: এটি ভিডিওকে কিছুটা জুম করবে যাতে ইউটিউবের শেয়ার বাটন স্ক্রিনের বাইরে চলে যায় */
-            transform: scale(1.35); 
-        }
-
-        /* =========================================================
-           ৮. কনফেটি 
-           ========================================================= */
-        #confetti-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
-
     </style>
 </head>
 <body>
 
-    <div class="rgb-bg"></div>
-    <canvas id="confetti-canvas"></canvas>
-
-    <div class="phone-screen">
-
-        <div class="rgb-card-wrapper fade-in" id="screen-login-wrapper">
-            <div class="card">
-                <span class="emoji-header">✉️</span>
-                <h1>হ্যালো অপর্ণা</h1>
-                <p>আমাদের পরিচয়টা খুব অল্প দিনের। আমি জানি না মনের অজান্তে এমন কী করেছি, যার জন্য তুমি আমাকে হয়তো খারাপ ভাবছো।</p>
-                <p>কাউকে কষ্ট দেওয়া আমার উদ্দেশ্য নয়। একটু সময় করে তোমার স্পেশাল পাসওয়ার্ডটি দিয়ে ভেতরে এসো...</p>
-                
-                <form class="login-form" id="login-form">
-                    <input type="password" id="password" placeholder="পাসওয়ার্ড..." autocomplete="off">
-                    <button type="submit" class="btn btn-primary">ভেতরে প্রবেশ করো ✨</button>
-                </form>
-            </div>
-        </div>
-
-        <div class="rgb-card-wrapper hidden" id="screen-1-wrapper">
-            <div class="card">
-                <span class="emoji-header">✨</span>
-                <h1>একটু মন দিয়ে দেখো</h1>
-                <p>আমি হয়তো খুব একটা ভালো মানুষ নই, কিন্তু আমি চাই না তোমার কাছে আমি খারাপ হয়ে থাকি। তোমার মনটা একটু ভালো করার জন্যই আমার এই ছোট্ট চেষ্টা।</p>
-                <p>এই ছোট্ট জিনিসটি হয়তো তোমার মুখে একটু হলেও হাসি ফোটাবে।</p>
-                
-                <button class="btn btn-primary" onclick="goToVideo()">আমার কথাগুলো শোনো ➔</button>
-            </div>
-        </div>
-
-        <div class="rgb-card-wrapper hidden" id="screen-2-wrapper">
-            <div class="card" id="screen-2-card">
-                
-                <div class="video-container">
-                    <iframe id="yt-video" src="https://www.youtube.com/embed/INfs1VXazjw?enablejsapi=1&controls=0&rel=0&showinfo=0&modestbranding=1&playsinline=1&loop=1&playlist=INfs1VXazjw" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                </div>
-                
-                <button class="btn btn-primary" style="margin-bottom: 0;" onclick="switchScreen('screen-2-wrapper', 'screen-3-wrapper')">আসল কথাটা তো এখনো বলাই হয়নি... ➔</button>
-            </div>
-        </div>
-
-        <div class="rgb-card-wrapper hidden" id="screen-3-wrapper">
-            <div class="card" style="min-height: 380px;" id="screen-3-card">
-                <span class="emoji-header">🥺</span>
-                <h1>রাগ কি একটুও কমেছে?</h1>
-                <p>আমি সত্যিই চাই না তুমি আমাকে ভুল বোঝো। সব খারাপ লাগা ভুলে গিয়ে, আমাদের সাধারণ একটা সুন্দর বন্ধুত্ব কি রাখা যায়? আমাকে কি ক্ষমা করা যাবে?</p>
-                
-                <div style="position: relative; width: 100%; height: 130px; margin-top: 15px;" id="runaway-container">
-                    <button class="btn btn-yes" onclick="triggerSuccess()">হ্যাঁ, ক্ষমা করলাম! 😊</button>
-                    <button class="btn btn-no" id="escape-btn">না, তুমি খারাপ! 😡</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="rgb-card-wrapper hidden" id="screen-4-wrapper">
-            <div class="card">
-                <span class="emoji-header">🤝✨</span>
-                <h1>অনেক অনেক ধন্যবাদ!</h1>
-                <p>আশা করি এখন আর আমাকে ততটা খারাপ ভাববে না। কথা দিচ্ছি, আমার জন্য তোমার আর খারাপ লাগবে না।</p>
-                <p class="highlight" style="font-size: 18px; margin-top: 10px;">সবসময় এভাবেই হাসিমুখে থেকো!</p>
-            </div>
-        </div>
-
+    <div class="message-box">
+        <p>সায়ন ভাবছে যে আমার জন্য তুমি সায়নের সাথে কথা বলছো না। প্লিজ তুমি ওর সাথে কথা বলো যাতে ওর এই ভুলটা যেন ঠিক হয়ে যায়।</p>
     </div>
 
-    <script>
-        // ১. সাধারণ স্ক্রিন পরিবর্তন
-        function switchScreen(currentId, nextId) {
-            const currentWrapper = document.getElementById(currentId);
-            const nextWrapper = document.getElementById(nextId);
-            
-            currentWrapper.classList.add('hidden');
-            currentWrapper.querySelector('.card').classList.remove('fade-in');
-            
-            nextWrapper.classList.remove('hidden');
-            nextWrapper.querySelector('.card').classList.add('fade-in');
-
-            // ভিডিও পেজ থেকে সরে গেলে ভিডিও বন্ধ হবে
-            if (currentId === 'screen-2-wrapper') {
-                const iframe = document.getElementById('yt-video');
-                iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
-            }
-        }
-
-        // ২. স্পেশাল ভিডিও ট্রানজিশন (Autoplay Force)
-        function goToVideo() {
-            switchScreen('screen-1-wrapper', 'screen-2-wrapper');
-            // ইউজার ক্লিক করার সাথে সাথেই API-কে প্লে করার মেসেজ পাঠানো হচ্ছে
-            const iframe = document.getElementById('yt-video');
-            iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
-        }
-
-        // ৩. লগইন ভ্যালিডেশন
-        document.getElementById('login-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const passInput = document.getElementById('password');
-            const password = passInput.value.trim();
-
-            if (password === "6297758544") {
-                switchScreen("screen-login-wrapper", "screen-1-wrapper");
-            } else {
-                alert("❌ ভুল পাসওয়ার্ড!\n\nদয়া করে সঠিক পাসওয়ার্ডটি দাও।");
-                passInput.value = "";
-                passInput.focus();
-            }
-        });
-
-        // ৪. পালানোর বাটন (Runaway Button)
-        const escapeBtn = document.getElementById('escape-btn');
-        const runawayContainer = document.getElementById('runaway-container');
-
-        function moveButton(e) {
-            if (e) e.preventDefault(); 
-            
-            const containerRect = runawayContainer.getBoundingClientRect();
-            const btnRect = escapeBtn.getBoundingClientRect();
-            
-            const maxX = containerRect.width - btnRect.width;
-            const maxY = containerRect.height - btnRect.height;
-            
-            const randomX = Math.max(0, Math.floor(Math.random() * maxX));
-            const randomY = Math.max(0, Math.floor(Math.random() * maxY));
-            
-            escapeBtn.style.position = 'absolute';
-            escapeBtn.style.left = randomX + 'px';
-            escapeBtn.style.top = randomY + 'px';
-            escapeBtn.style.transform = 'none'; 
-        }
-
-        escapeBtn.addEventListener('mouseover', moveButton);
-        escapeBtn.addEventListener('touchstart', moveButton, {passive: false});
-
-        // ৫. সাকসেস ট্রিগার এবং কনফেটি
-        function triggerSuccess() {
-            switchScreen('screen-3-wrapper', 'screen-4-wrapper');
-            initConfetti();
-        }
-
-        function initConfetti() {
-            const canvas = document.getElementById('confetti-canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-
-            const particles = [];
-            const colors = ['#00e5ff', '#ffffff', '#0077ff', '#ff0055', '#ffdd00'];
-
-            for (let i = 0; i < 200; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height - canvas.height,
-                    r: Math.random() * 6 + 3,
-                    d: Math.random() * canvas.height,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    tilt: Math.random() * 10 - 5,
-                    tiltAngleIncremental: Math.random() * 0.07 + 0.02,
-                    tiltAngle: 0,
-                    vx: (Math.random() - 0.5) * 3,
-                    vy: Math.random() * 3 + 2,
-                    life: 1
-                });
-            }
-
-            function drawConfetti() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                particles.forEach((p, index) => {
-                    p.tiltAngle += p.tiltAngleIncremental;
-                    p.x += p.vx;
-                    p.y += p.vy + (Math.cos(p.d) + 2);
-                    p.tilt = Math.sin(p.tiltAngle - index / 3) * 15;
-                    p.life -= 0.007; 
-
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.tilt * Math.PI / 180);
-                    ctx.globalAlpha = Math.max(0, p.life);
-                    ctx.beginPath();
-                    ctx.lineWidth = p.r;
-                    ctx.strokeStyle = p.color;
-                    ctx.moveTo(-p.r, -p.r);
-                    ctx.lineTo(p.r, p.r);
-                    ctx.stroke();
-                    ctx.restore();
-                });
-
-                if (particles.filter(p => p.y < canvas.height && p.life > 0).length > 0) {
-                    requestAnimationFrame(drawConfetti);
-                } else {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                }
-            }
-            window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
-            drawConfetti();
-        }
-    </script>
 </body>
 </html>
